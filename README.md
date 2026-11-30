@@ -117,7 +117,7 @@ Tidak memakai React/Vue/Angular/Laravel, tidak ada proses build (langsung buka d
 ## 3. Struktur Proyek
 
 ```
-room-availability-management/
+backoffice-room-availability/
 ├── frontend/
 │   ├── index.html                 # pemilihan peran (landing)
 │   ├── login.html                 # login (3 tab peran + akun demo)
@@ -172,12 +172,22 @@ room-availability-management/
 
 ## 5. Instalasi (XAMPP)
 
-### Langkah 1 — Salin proyek
-Salin folder `room-availability-management` ke dalam folder `htdocs` XAMPP:
+### Langkah 1 — Ambil / salin proyek
 
+**Dari GitHub (disarankan):**
+
+```bash
+cd C:\xampp\htdocs
+git clone https://github.com/Huga57/backoffice-room-availability.git
 ```
-C:\xampp\htdocs\room-availability-management
-```
+
+Folder hasil clone bernama **`backoffice-room-availability`**.
+
+**Dari file ZIP:** ekstrak isi proyek ke `C:\xampp\htdocs\` lalu ganti nama foldernya menjadi
+`backoffice-room-availability` (atau nama lain, bebas).
+
+> Semua alamat di bawah memakai contoh folder `backoffice-room-availability`.
+> Kalau nama folder di `htdocs` berbeda, sesuaikan bagian URL-nya.
 
 ### Langkah 2 — Jalankan Apache & MySQL
 Buka **XAMPP Control Panel** → klik **Start** pada **Apache** dan **MySQL**.
@@ -197,8 +207,8 @@ Alternatif lewat terminal (XAMPP `root` **tanpa** password, jadi jangan pakai `-
 
 ```bash
 cd C:\xampp\mysql\bin
-mysql -u root < C:\xampp\htdocs\room-availability-management\database\schema.sql
-mysql -u root < C:\xampp\htdocs\room-availability-management\database\seed.sql
+mysql -u root < C:\xampp\htdocs\backoffice-room-availability\database\schema.sql
+mysql -u root < C:\xampp\htdocs\backoffice-room-availability\database\seed.sql
 ```
 
 ### Langkah 3b — Database lama (update ke v2)
@@ -227,9 +237,9 @@ define('DB_PASS', '');      // default XAMPP: kosong
 
 ### Langkah 5 — Buka aplikasi
 ```
-http://localhost/room-availability-management/frontend/login.html
+http://localhost/backoffice-room-availability/frontend/login.html
 ```
-atau `http://localhost/room-availability-management/` (otomatis diarahkan ke halaman pemilihan peran).
+atau `http://localhost/backoffice-room-availability/` (otomatis diarahkan ke halaman pemilihan peran).
 
 ### Membuka dari HP (satu Wi-Fi dengan PC)
 
@@ -240,7 +250,7 @@ atau `http://localhost/room-availability-management/` (otomatis diarahkan ke hal
 2. Pastikan HP terhubung ke **Wi-Fi yang sama** dengan PC.
 3. Di browser HP buka:
    ```
-   http://192.168.18.157/room-availability-management/
+   http://192.168.18.157/backoffice-room-availability/
    ```
 
 Kalau halaman tidak terbuka (timeout):
@@ -259,7 +269,7 @@ perlu tunnel seperti `cloudflared` atau `ngrok`.
 ### Alternatif tanpa Apache (PHP built-in server)
 
 ```bash
-cd C:\xampp\htdocs\room-availability-management
+cd C:\xampp\htdocs\backoffice-room-availability
 C:\xampp\php\php.exe -S 127.0.0.1:8090 -t .
 ```
 Lalu buka `http://127.0.0.1:8090/frontend/login.html`.
@@ -370,7 +380,7 @@ Semua endpoint berada di `backend/api/` dan mengembalikan JSON:
 **Contoh memanggil API dengan Fetch (dari browser):**
 
 ```js
-const res = await fetch('/room-availability-management/backend/api/bookings.php?action=index&status=pending', {
+const res = await fetch('/backoffice-room-availability/backend/api/bookings.php?action=index&status=pending', {
     credentials: 'same-origin'
 });
 const json = await res.json();
@@ -437,10 +447,10 @@ Dua rentang dianggap bentrok jika `start_A < end_B AND end_A > start_B`.
 ### Uji API otomatis
 
 ```bash
-cd room-availability-management
+cd backoffice-room-availability
 python tests/api_test.py
 # atau dengan URL lain:
-BASE_URL=http://localhost/room-availability-management python tests/api_test.py
+BASE_URL=http://localhost/backoffice-room-availability python tests/api_test.py
 ```
 
 Cakupan: login/logout, password salah, RBAC (siswa/guru/admin), CRUD ruangan, CRUD pengguna,
@@ -491,7 +501,7 @@ Hasil terakhir: **55 pemeriksaan LULUS, 0 gagal.**
 
 ### Diagnostik cepat
 
-Buka `http://localhost/room-availability-management/backend/api/health.php` di browser.
+Buka `http://localhost/backoffice-room-availability/backend/api/health.php` di browser.
 Halaman ini menampilkan status koneksi database, daftar tabel yang sudah/belum ada, jumlah baris
 tiap tabel, dan saran perbaikan. Kalau `"ready": true` dan `users` berisi 12, database sudah siap.
 
@@ -499,7 +509,7 @@ tiap tabel, dan saran perbaikan. Kalau `"ready": true` dan `users` berisi 12, da
 |---|---|
 | Error `#1146 Table ... doesn't exist` saat import | `seed.sql` diimport **sebelum** `schema.sql`, atau database yang dipilih di phpMyAdmin adalah `mysql` (database sistem). Import `schema.sql` dulu, lalu `seed.sql`, dengan database `room_availability` aktif. |
 | Error `#1044 Access denied` / `#1045 Access denied` | Import dijalankan pada database `mysql` (tidak boleh) atau user/password salah. Pilih database `room_availability`; di terminal pakai `mysql -u root` **tanpa** `-p` (XAMPP root tanpa password). |
-| Tampilan polos tanpa CSS (teks hitam, ikon besar) | Halaman dibuka dari folder root sehingga path `assets/...` salah. Buka `.../frontend/login.html`, atau `http://localhost/room-availability-management/` (sudah otomatis dialihkan ke folder `frontend/`). |
+| Tampilan polos tanpa CSS (teks hitam, ikon besar) | Halaman dibuka dari folder root sehingga path `assets/...` salah. Buka `.../frontend/login.html`, atau `http://localhost/backoffice-room-availability/` (sudah otomatis dialihkan ke folder `frontend/`). |
 | "Koneksi database gagal" | MySQL belum jalan, atau `DB_NAME`/`DB_USER`/`DB_PASS` salah di `backend/config/config.php`. Pastikan `schema.sql` sudah diimport. |
 | Halaman putih / API error 500 | Cek `C:\xampp\apache\logs\error.log`. Pastikan PHP ≥ 8.0 dan ekstensi `pdo_mysql` aktif. |
 | Login berhasil tapi kembali ke halaman login | Cookie session diblokir. Buka lewat `http://localhost/...` (bukan `file://`), dan pastikan folder `backend/storage/sessions` dapat ditulis. |
