@@ -1,0 +1,26 @@
+# --- dependensi (tidak diunggah) ---
+vendor/
+node_modules/
+composer.lock
+
+# --- konfigurasi rahasia ---
+.env
+.env.*
+!.env.example
+
+# --- berkas sesi PHP ---
+backend/storage/sessions/*
+!backend/storage/sessions/.gitignore
+
+# --- unggahan pengguna ---
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# --- berkas sistem / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp

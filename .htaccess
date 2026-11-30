@@ -1,0 +1,4 @@
+Options -Indexes
+DirectoryIndex index.html
+
+# Halaman root hanya mengalihkan ke frontend/index.html

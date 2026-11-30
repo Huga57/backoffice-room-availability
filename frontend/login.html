@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563EB">
+    <title>Masuk — ROOMA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-rooma.svg">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="login">
+    <div class="auth-shell">
+        <!-- Panel visual (desktop) -->
+        <aside class="auth-visual">
+            <div class="auth-brand">
+                <div class="brand-mark">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path fill="currentColor" d="M0 36V32H4V0H24V2H32V32H36V36H28V6H24V36H0V0M8 4V4V32V32V4V4M16 20C16.5667 20 17.0417 19.8083 17.425 19.425C17.8083 19.0417 18 18.5667 18 18C18 17.4333 17.8083 16.9583 17.425 16.575C17.0417 16.1917 16.5667 16 16 16C15.4333 16 14.9583 16.1917 14.575 16.575C14.1917 16.9583 14 17.4333 14 18C14 18.5667 14.1917 19.0417 14.575 19.425C14.9583 19.8083 15.4333 20 16 20V20M8 32H20V4H8V32V32"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-name">ROOMA</div>
+                    <div class="brand-sub">Room Availability Management</div>
+                </div>
+            </div>
+
+            <div class="auth-hero">
+                <h2>Kelola ruangan sekolah dengan lebih rapi.</h2>
+                <p>Satu tempat untuk memantau ketersediaan kelas, mengajukan peminjaman, dan mengikuti progres akademik siswa SMK Telkom Purwokerto.</p>
+                <div class="auth-points">
+                    <div class="auth-point">
+                        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                        Ketersediaan ruangan real-time
+                    </div>
+                    <div class="auth-point">
+                        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                        Persetujuan booking tanpa bentrok jadwal
+                    </div>
+                    <div class="auth-point">
+                        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                        Rekap nilai &amp; grafik progres akademik
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-foot">© 2026 ROOMA • SMK Telkom Purwokerto</div>
+        </aside>
+
+        <!-- Panel form -->
+        <main class="auth-panel">
+            <div class="auth-card">
+                <div class="auth-mobile-brand">
+                    <div class="brand-mark">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path fill="currentColor" d="M0 36V32H4V0H24V2H32V32H36V36H28V6H24V36H0V0M8 4V4V32V32V4V4M16 20C16.5667 20 17.0417 19.8083 17.425 19.425C17.8083 19.0417 18 18.5667 18 18C18 17.4333 17.8083 16.9583 17.425 16.575C17.0417 16.1917 16.5667 16 16 16C15.4333 16 14.9583 16.1917 14.575 16.575C14.1917 16.9583 14 17.4333 14 18C14 18.5667 14.1917 19.0417 14.575 19.425C14.9583 19.8083 15.4333 20 16 20V20M8 32H20V4H8V32V32"/>
+                    </svg>
+                </div>
+                    <div>
+                        <div class="brand-name" style="font-size:16px">ROOMA</div>
+                        <div class="brand-sub">SMK Telkom Purwokerto</div>
+                    </div>
+                </div>
+
+                <h1 id="authTitle">Masuk ke akun</h1>
+                <p class="sub" id="authSub">Gunakan akun sekolah Anda untuk melanjutkan.</p>
+
+                <div class="role-tabs" role="tablist" aria-label="Pilih peran">
+                    <button class="role-tab" data-role="student" type="button" role="tab">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"></path></svg>
+                        Siswa
+                    </button>
+                    <button class="role-tab" data-role="teacher" type="button" role="tab">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        Wali Kelas
+                    </button>
+                    <button class="role-tab" data-role="admin" type="button" role="tab">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg>
+                        Admin
+                    </button>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label class="label" for="email">Email institusi <span class="req">*</span></label>
+                        <div class="input-group">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                            </span>
+                            <input class="input" type="email" id="email" name="email" autocomplete="username"
+                                   placeholder="nama@smktelkom-pwt.sch.id" required>
+                        </div>
+                        <div class="field-error"></div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="password">Kata sandi <span class="req">*</span></label>
+                        <div class="input-group">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </span>
+                            <input class="input" type="password" id="password" name="password"
+                                   autocomplete="current-password" placeholder="Masukkan kata sandi" required
+                                   style="padding-right:44px">
+                            <button class="input-action" type="button" id="togglePassword" aria-label="Tampilkan kata sandi">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="field-error"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between" style="margin-bottom:18px">
+                        <label class="switch">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span class="switch-track"></span>
+                            Ingat saya
+                        </label>
+                        <button type="button" id="forgotBtn"
+                                style="font-size:12px;font-weight:600;color:var(--accent)">Lupa kata sandi?</button>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg btn-block" id="submitBtn" type="submit">
+                        Masuk
+                    </button>
+                </form>
+
+                <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:18px">
+                    Belum punya akun?
+                    <a href="register.html" style="font-weight:700">Daftar Akun</a>
+                </p>
+
+                <div class="demo-accounts">
+                    <div class="demo-title">Akun demo — klik untuk mengisi</div>
+                    <div class="demo-list" id="demoList">
+                        <button class="demo-row" type="button" data-role="admin"
+                                data-email="admin@admin.smktelkom-pwt.sch.id" data-pass="Admin7510">
+                            <span class="who">Admin</span>
+                            <span class="cred">Admin7510</span>
+                        </button>
+                        <button class="demo-row" type="button" data-role="teacher"
+                                data-email="ibu.peri@smktelkom-pwt.sch.id" data-pass="Nadia0mdpl">
+                            <span class="who">Wali Kelas (Ibu Peri)</span>
+                            <span class="cred">Nadia0mdpl</span>
+                        </button>
+                        <button class="demo-row" type="button" data-role="student"
+                                data-email="47@student.smktelkom-pwt.sch.id" data-pass="hihuuu123">
+                            <span class="who">Siswa (47)</span>
+                            <span class="cred">hihuuu123</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p style="text-align:center;font-size:11px;color:var(--muted-2);margin-top:16px">
+                    <a href="index.html" style="color:var(--muted)">← Kembali ke pilihan peran</a>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

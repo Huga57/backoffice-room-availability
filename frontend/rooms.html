@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563EB">
+    <title>Ruangan — ROOMA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-rooma.svg">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="rooms">
+    <div class="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content" id="content">
+                <div class="page-head">
+                    <div>
+                        <h1>Manajemen Ruangan</h1>
+                        <p>Kelola data ruangan, fasilitas, dan pantau ketersediaannya.</p>
+                    </div>
+                    <div class="page-head-actions" id="headActions"></div>
+                </div>
+
+                <div class="grid grid-4" id="roomStats" style="margin-bottom:18px"></div>
+
+                <div class="card" style="padding:14px 16px;margin-bottom:18px">
+                    <div class="filter-bar" style="margin-bottom:0">
+                        <div class="search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                            <input class="input" type="search" id="searchInput" placeholder="Cari nama, kode, atau gedung…" aria-label="Cari ruangan">
+                        </div>
+                        <select class="select" id="typeFilter" aria-label="Filter jenis ruangan">
+                            <option value="">Semua jenis</option>
+                            <option value="classroom">Ruang Kelas</option>
+                            <option value="lab">Laboratorium</option>
+                            <option value="hall">Aula</option>
+                            <option value="office">Ruang Kantor</option>
+                        </select>
+                        <select class="select" id="statusFilter" aria-label="Filter status ruangan">
+                            <option value="">Semua status</option>
+                            <option value="available">Tersedia</option>
+                            <option value="maintenance">Perbaikan</option>
+                            <option value="inactive">Nonaktif</option>
+                        </select>
+                        <select class="select" id="capacityFilter" aria-label="Filter kapasitas">
+                            <option value="">Semua kapasitas</option>
+                            <option value="20">Min. 20 orang</option>
+                            <option value="30">Min. 30 orang</option>
+                            <option value="40">Min. 40 orang</option>
+                            <option value="100">Min. 100 orang</option>
+                        </select>
+                        <button class="btn btn-ghost" id="resetFilter" type="button">Reset</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between" style="margin-bottom:12px">
+                    <div style="font-size:12.5px;color:var(--muted)" id="resultInfo">Memuat data…</div>
+                </div>
+
+                <div class="rooms-grid" id="roomsGrid">
+                    <div class="card"><div class="skeleton sk-media" style="margin:-20px -20px 16px"></div><div class="skeleton sk-title" style="margin-bottom:10px"></div><div class="skeleton sk-line" style="width:70%"></div></div>
+                    <div class="card"><div class="skeleton sk-media" style="margin:-20px -20px 16px"></div><div class="skeleton sk-title" style="margin-bottom:10px"></div><div class="skeleton sk-line" style="width:70%"></div></div>
+                    <div class="card"><div class="skeleton sk-media" style="margin:-20px -20px 16px"></div><div class="skeleton sk-title" style="margin-bottom:10px"></div><div class="skeleton sk-line" style="width:70%"></div></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages/rooms.js"></script>
+</body>
+</html>

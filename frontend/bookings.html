@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563EB">
+    <title>Booking — ROOMA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-rooma.svg">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="bookings">
+    <div class="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content" id="content">
+                <div class="page-head">
+                    <div>
+                        <h1 id="pageTitle">Persetujuan Booking</h1>
+                        <p id="pageSub">Tinjau dan tindak lanjuti pengajuan peminjaman ruangan.</p>
+                    </div>
+                    <div class="page-head-actions">
+                        <a class="btn btn-primary" href="booking.html" id="newBookingBtn">Buat Booking</a>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                        <input class="input" type="search" id="searchInput" placeholder="Cari ruangan, pemohon, atau tujuan…" aria-label="Cari booking">
+                    </div>
+                    <div class="flex gap-8" id="statusChips" style="flex-wrap:wrap"></div>
+                </div>
+
+                <div id="summaryStrip" class="grid grid-4" style="margin-bottom:18px"></div>
+
+                <div id="bookingList" class="grid grid-2"></div>
+            </main>
+        </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages/bookings.js"></script>
+</body>
+</html>

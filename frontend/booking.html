@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563EB">
+    <title>Ajukan Booking — ROOMA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-rooma.svg">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="booking">
+    <div class="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content" id="content">
+                <div class="page-head">
+                    <div>
+                        <h1>Ajukan Peminjaman</h1>
+                        <p>Pilih ruangan, tanggal, dan rentang waktu penggunaan.</p>
+                    </div>
+                    <div class="page-head-actions">
+                        <a class="btn btn-ghost" href="bookings.html">Riwayat Booking</a>
+                    </div>
+                </div>
+
+                <div class="split">
+                    <form class="card card-pad-lg" id="bookingForm" novalidate>
+                        <div class="section-head" style="margin-top:0">
+                            <h2>Detail Peminjaman</h2>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="roomSelect">Ruangan <span class="req">*</span></label>
+                            <select class="select" id="roomSelect" name="room_id" required>
+                                <option value="">Memuat ruangan…</option>
+                            </select>
+                            <div class="field-error"></div>
+                        </div>
+
+                        <div id="roomPreview" class="hidden" style="margin-bottom:16px"></div>
+
+                        <div class="field">
+                            <label class="label">Tanggal peminjaman <span class="req">*</span></label>
+                            <div id="dateDisplay" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;
+                                 border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-alt)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                     stroke-linecap="round" stroke-linejoin="round"
+                                     style="width:17px;height:17px;color:var(--muted);flex:none">
+                                    <rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>
+                                </svg>
+                                <span id="dateText" style="font-size:13.5px;font-weight:600">Pilih tanggal pada kalender</span>
+                                <span class="tag" style="margin-left:auto">Kalender</span>
+                            </div>
+                            <div class="hint">Klik tanggal pada kalender di samping untuk mengubah.</div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label class="label" for="startTime">Jam mulai <span class="req">*</span></label>
+                                <select class="select" id="startTime" name="start_time" required></select>
+                                <div class="field-error"></div>
+                            </div>
+                            <div class="field">
+                                <label class="label" for="endTime">Jam selesai <span class="req">*</span></label>
+                                <select class="select" id="endTime" name="end_time" required></select>
+                                <div class="field-error"></div>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="participants">Jumlah peserta <span class="req">*</span></label>
+                            <input class="input" id="participants" name="participants" type="number" min="1" value="20" required>
+                            <div class="hint" id="capacityHint">Sesuaikan dengan kapasitas ruangan.</div>
+                            <div class="field-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="purpose">Tujuan peminjaman <span class="req">*</span></label>
+                            <textarea class="textarea" id="purpose" name="purpose"
+                                      placeholder="Contoh: Praktikum Pemrograman Web kelas XI RPL 2" required></textarea>
+                            <div class="field-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="notes">Catatan tambahan <span class="opt">(opsional)</span></label>
+                            <textarea class="textarea" id="notes" name="notes" maxlength="500"
+                                      placeholder="Contoh: butuh proyektor dan sound system, mohon disiapkan 10 menit sebelum kegiatan"></textarea>
+                            <div class="hint">Maksimal 500 karakter. Boleh dikosongkan.</div>
+                            <div class="field-error"></div>
+                        </div>
+
+                        <div id="conflictAlert" class="hidden" style="margin-bottom:16px"></div>
+
+                        <input type="hidden" id="bookingDate" name="booking_date" value="">
+
+                        <div class="flex gap-8" style="margin-top:6px">
+                            <button class="btn btn-ghost" type="reset" id="resetForm">Bersihkan</button>
+                            <button class="btn btn-primary" type="submit" id="submitBooking" style="flex:1" disabled>
+                                Kirim Pengajuan
+                            </button>
+                        </div>
+                        <div class="hint mt-8" id="submitHint">Pilih ruangan terlebih dahulu untuk mengirim pengajuan.</div>
+                    </form>
+
+                    <div>
+                        <div class="card" style="margin-bottom:16px">
+                            <div class="calendar-head">
+                                <div class="calendar-title" id="calTitle">—</div>
+                                <div class="calendar-nav">
+                                    <button class="icon-btn" id="calPrev" type="button" aria-label="Bulan sebelumnya" style="width:32px;height:32px">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="m15 18-6-6 6-6"></path></svg>
+                                    </button>
+                                    <button class="icon-btn" id="calNext" type="button" aria-label="Bulan berikutnya" style="width:32px;height:32px">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="m9 18 6-6-6-6"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid"></div>
+                            <div class="calendar-legend">
+                                <span><i class="legend-dot"></i> Dipilih</span>
+                                <span><i class="legend-dot amber"></i> Ada jadwal</span>
+                                <span><i class="legend-dot green"></i> Hari ini</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-head" style="margin-top:0">
+                                <h2>Jadwal Terpakai</h2>
+                                <span class="badge badge-accent no-dot" id="busyDate">—</span>
+                            </div>
+                            <div id="busyHolder">
+                                <p class="fs-12 text-muted">Pilih ruangan dan tanggal untuk melihat jadwal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages/booking.js"></script>
+</body>
+</html>

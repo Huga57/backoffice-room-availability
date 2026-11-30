@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563EB">
+    <title>Beranda — ROOMA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-rooma.svg">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dashboard">
+    <div class="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content" id="content">
+                <div class="page-head">
+                    <div>
+                        <h1 id="greeting">Memuat…</h1>
+                        <p id="greetingSub">Menyiapkan data dashboard</p>
+                    </div>
+                    <div class="page-head-actions" id="headActions"></div>
+                </div>
+
+                <section class="grid-stats" id="statsGrid" aria-label="Statistik utama">
+                    <div class="card"><div class="skeleton sk-line" style="width:40%;margin-bottom:12px"></div><div class="skeleton" style="height:26px;width:55%"></div></div>
+                    <div class="card"><div class="skeleton sk-line" style="width:40%;margin-bottom:12px"></div><div class="skeleton" style="height:26px;width:55%"></div></div>
+                    <div class="card"><div class="skeleton sk-line" style="width:40%;margin-bottom:12px"></div><div class="skeleton" style="height:26px;width:55%"></div></div>
+                    <div class="card"><div class="skeleton sk-line" style="width:40%;margin-bottom:12px"></div><div class="skeleton" style="height:26px;width:55%"></div></div>
+                </section>
+
+                <section class="split mt-24">
+                    <div class="card">
+                        <div class="section-head" style="margin-top:0">
+                            <h2 id="chartTitle">Aktivitas Peminjaman</h2>
+                            <span class="badge badge-accent no-dot" id="chartBadge">7 hari</span>
+                        </div>
+                        <div id="chartHolder" style="min-height:170px"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-head" style="margin-top:0">
+                            <h2 id="donutTitle">Status Ruangan</h2>
+                        </div>
+                        <div id="donutHolder" style="min-height:150px"></div>
+                    </div>
+                </section>
+
+                <section class="grid grid-2 mt-24">
+                    <div class="card">
+                        <div class="section-head" style="margin-top:0">
+                            <h2 id="listTitle">Jadwal Hari Ini</h2>
+                            <a class="link" href="bookings.html">Lihat semua</a>
+                        </div>
+                        <div id="todayHolder"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-head" style="margin-top:0">
+                            <h2 id="activityTitle">Aktivitas Terbaru</h2>
+                            <button class="link" type="button" id="viewAllActivity">Lihat semua</button>
+                        </div>
+                        <div id="activityHolder"></div>
+                    </div>
+                </section>
+
+                <section class="mt-24" id="quickSection"></section>
+            </main>
+        </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

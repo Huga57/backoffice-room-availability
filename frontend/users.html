@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563EB">
+    <title>Pengguna — ROOMA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-rooma.svg">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="users">
+    <div class="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content" id="content">
+                <div class="page-head">
+                    <div>
+                        <h1>Manajemen Pengguna</h1>
+                        <p>Kelola akun admin, guru, dan siswa beserta hak aksesnya.</p>
+                    </div>
+                    <div class="page-head-actions">
+                        <button class="btn btn-primary" id="addUserBtn" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+                            Tambah Pengguna
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-4" id="userStats" style="margin-bottom:18px"></div>
+
+                <div class="card" style="padding:14px 16px;margin-bottom:18px">
+                    <div class="filter-bar" style="margin-bottom:0">
+                        <div class="search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                            <input class="input" type="search" id="searchInput" placeholder="Cari nama, email, atau NIS/NIP…" aria-label="Cari pengguna">
+                        </div>
+                        <select class="select" id="roleFilter" aria-label="Filter role">
+                            <option value="">Semua role</option>
+                            <option value="admin">Admin</option>
+                            <option value="teacher">Guru / Wali Kelas</option>
+                            <option value="student">Siswa</option>
+                        </select>
+                        <select class="select" id="statusFilter" aria-label="Filter status">
+                            <option value="">Semua status</option>
+                            <option value="1">Aktif</option>
+                            <option value="0">Nonaktif</option>
+                        </select>
+                        <button class="btn btn-ghost" id="resetFilter" type="button">Reset</button>
+                    </div>
+                </div>
+
+                <div id="usersTable"></div>
+            </main>
+        </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages/users.js"></script>
+</body>
+</html>

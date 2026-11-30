@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563EB">
+    <title>Daftar Akun — ROOMA</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-rooma.svg">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="register">
+    <div class="auth-shell">
+        <aside class="auth-visual">
+            <div class="auth-brand">
+                <div class="brand-mark">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path fill="currentColor" d="M0 36V32H4V0H24V2H32V32H36V36H28V6H24V36H0V0M8 4V4V32V32V4V4M16 20C16.5667 20 17.0417 19.8083 17.425 19.425C17.8083 19.0417 18 18.5667 18 18C18 17.4333 17.8083 16.9583 17.425 16.575C17.0417 16.1917 16.5667 16 16 16C15.4333 16 14.9583 16.1917 14.575 16.575C14.1917 16.9583 14 17.4333 14 18C14 18.5667 14.1917 19.0417 14.575 19.425C14.9583 19.8083 15.4333 20 16 20V20M8 32H20V4H8V32V32"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-name">ROOMA</div>
+                    <div class="brand-sub">Room Availability Management</div>
+                </div>
+            </div>
+
+            <div class="auth-hero">
+                <h2>Bergabung dan pantau progres belajarmu.</h2>
+                <p>Akun siswa dapat melihat ketersediaan ruangan serta rekap nilai tugas dan ujian secara transparan.</p>
+                <div class="auth-points">
+                    <div class="auth-point">
+                        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                        Grafik nilai per mata pelajaran
+                    </div>
+                    <div class="auth-point">
+                        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                        Riwayat tugas &amp; ujian lengkap
+                    </div>
+                    <div class="auth-point">
+                        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                        Informasi ruangan sekolah
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-foot">© 2026 ROOMA • SMK Telkom Purwokerto</div>
+        </aside>
+
+        <main class="auth-panel">
+            <div class="auth-card">
+                <div class="auth-mobile-brand">
+                    <div class="brand-mark">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path fill="currentColor" d="M0 36V32H4V0H24V2H32V32H36V36H28V6H24V36H0V0M8 4V4V32V32V4V4M16 20C16.5667 20 17.0417 19.8083 17.425 19.425C17.8083 19.0417 18 18.5667 18 18C18 17.4333 17.8083 16.9583 17.425 16.575C17.0417 16.1917 16.5667 16 16 16C15.4333 16 14.9583 16.1917 14.575 16.575C14.1917 16.9583 14 17.4333 14 18C14 18.5667 14.1917 19.0417 14.575 19.425C14.9583 19.8083 15.4333 20 16 20V20M8 32H20V4H8V32V32"/>
+                    </svg>
+                </div>
+                    <div>
+                        <div class="brand-name" style="font-size:16px">ROOMA</div>
+                        <div class="brand-sub">SMK Telkom Purwokerto</div>
+                    </div>
+                </div>
+
+                <h1>Daftar Akun</h1>
+                <p class="sub">Buat akun siswa untuk melihat progres akademik.</p>
+
+                <div class="auth-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                    <span>Pendaftaran mandiri hanya untuk <b>akun siswa</b>. Akun guru dan admin dibuat oleh administrator sekolah.</span>
+                </div>
+
+                <form id="registerForm" novalidate>
+                    <div class="field">
+                        <label class="label" for="name">Nama lengkap <span class="req">*</span></label>
+                        <input class="input" type="text" id="name" name="name" placeholder="Contoh: Andi Saputra"
+                               autocomplete="name" required>
+                        <div class="field-error"></div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="email">Email institusi <span class="req">*</span></label>
+                        <input class="input" type="email" id="email" name="email"
+                               placeholder="nama@student.smktelkom-pwt.sch.id" autocomplete="email" required>
+                        <div class="field-error"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label class="label" for="identifier">NIS</label>
+                            <input class="input" type="text" id="identifier" name="identifier" placeholder="NIS.20231008">
+                            <div class="field-error"></div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="class_id">Kelas</label>
+                            <select class="select" id="class_id" name="class_id">
+                                <option value="">Pilih kelas</option>
+                            </select>
+                            <div class="field-error"></div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="password">Kata sandi <span class="req">*</span></label>
+                        <input class="input" type="password" id="password" name="password"
+                               placeholder="Minimal 8 karakter" autocomplete="new-password" required>
+                        <div class="hint">Gunakan kombinasi huruf dan angka agar akun lebih aman.</div>
+                        <div class="field-error"></div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="confirm_password">Konfirmasi kata sandi <span class="req">*</span></label>
+                        <input class="input" type="password" id="confirm_password" name="confirm_password"
+                               placeholder="Ulangi kata sandi" autocomplete="new-password" required>
+                        <div class="field-error"></div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg btn-block" id="registerBtn" type="submit" style="margin-top:6px">
+                        Daftar Sekarang
+                    </button>
+                </form>
+
+                <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:18px">
+                    Sudah punya akun? <a href="login.html" style="font-weight:700">Masuk di sini</a>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>
